@@ -1,0 +1,33 @@
+@'
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# MediaPipe model (too big, user downloads it)
+hand_landmarker.task
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Diagnostic scripts (optional — remove this line if you want them on GitHub)
+debug.py
+gtest.py
+pointtest.py
+'@ | Set-Content -Encoding UTF8 .gitignore
