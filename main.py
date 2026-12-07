@@ -144,7 +144,11 @@ def main():
     rw, rh = config.RENDER_WIDTH, config.RENDER_HEIGHT
 
     if config.SHOW_PREVIEW:
-        cv2.namedWindow("Gesture Laptop Control", cv2.WINDOW_AUTOSIZE)
+        # Resizable preview (keeps aspect ratio); starts at PREVIEW_WIDTH x PREVIEW_HEIGHT
+        cv2.namedWindow("Gesture Laptop Control",
+                        cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
+        cv2.resizeWindow("Gesture Laptop Control",
+                         config.PREVIEW_WIDTH, config.PREVIEW_HEIGHT)
 
     last_seen = {
         "Left":  {"frame": -999, "pts": None},
