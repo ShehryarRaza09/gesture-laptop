@@ -1,4 +1,4 @@
-﻿"""Gesture-controlled laptop — FINAL with fist-hold.
+"""Gesture-controlled laptop — FINAL with fist-hold.
 
 LEFT hand  : OK = click (double OK = double-click), FIST = hold left button,
              pinch = drag, pinky = right-click, palm = play/pause
@@ -60,6 +60,7 @@ def capture_loop():
     while not stop_flag.is_set():
         ok, frame = cap.read()
         if not ok:
+            time.sleep(0.01)
             continue
         frame = cv2.flip(frame, 1)
         if not frame_q.empty():
@@ -69,6 +70,28 @@ def capture_loop():
                 pass
         frame_q.put(frame)
     cap.release()
+
+
+MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
+             "hand_landmarker/float16/latest/hand_landmarker.task")
+
+
+def ensure_model():
+    """Download the MediaPipe hand-landmark model on first run."""
+    if os.path.exists(MODEL_PATH):
+        return True
+    print(f"[INFO] Downloading hand landmark model to {MODEL_PATH} ...")
+    try:
+        import urllib.request
+        tmp = MODEL_PATH + ".part"
+        urllib.request.urlretrieve(MODEL_URL, tmp)
+        os.replace(tmp, MODEL_PATH)
+        return True
+    except Exception as e:
+        print(f"[ERROR] Could not download the model ({e}).")
+        print(f"        Download it manually from {MODEL_URL}")
+        print(f"        and save it as {MODEL_PATH}")
+        return False
 
 
 def map_to_screen(x, y, x_lo, x_hi, y_lo, y_hi, sw, sh):
@@ -83,8 +106,7 @@ def main():
     global frame_counter
     log("Session start")
 
-    if not os.path.exists(MODEL_PATH):
-        print(f"[ERROR] Model not found: {MODEL_PATH}")
+    if not ensure_model():
         return
 
     options = HandLandmarkerOptions(
@@ -132,9 +154,13 @@ def main():
     video_start = time.time()
 
     while True:
-        if frame_q.empty():
+        try:
+            frame = frame_q.get(timeout=1.0)
+        except queue.Empty:
+            # No frame yet (camera starting or unavailable) - keep the UI responsive
+            if cv2.waitKey(1) & 0xFF == 27:
+                break
             continue
-        frame = frame_q.get()
         frame_counter += 1
         fps = fps_counter.update()
 

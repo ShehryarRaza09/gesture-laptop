@@ -1,4 +1,3 @@
-@'
 # Virtual environment
 venv/
 env/
@@ -30,4 +29,3 @@ Thumbs.db
 debug.py
 gtest.py
 pointtest.py
-'@ | Set-Content -Encoding UTF8 .gitignore

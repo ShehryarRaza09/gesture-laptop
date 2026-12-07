@@ -1,4 +1,3 @@
-@'
 # 🖐️ Gesture-Controlled Laptop
 
 Control your entire laptop with hand gestures via webcam — no mouse, no keyboard.
@@ -44,7 +43,7 @@ Built with **Python**, **MediaPipe Hands**, **OpenCV**, and **PyAutoGUI**.
 
 ## 📦 Requirements
 
-- **Python 3.9 – 3.11** (3.12+ may not have MediaPipe wheels yet)
+- **Python 3.9 – 3.12**
 - Webcam
 - Windows 10/11 (tested), macOS/Linux should work with minor tweaks
 
@@ -56,3 +55,50 @@ Built with **Python**, **MediaPipe Hands**, **OpenCV**, and **PyAutoGUI**.
 ```bash
 git clone https://github.com/ShehryarRaza09/gesture-laptop.git
 cd gesture-laptop
+```
+
+### 2. Create a virtual environment and install dependencies
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 3. Get the hand-landmark model
+The app needs MediaPipe's `hand_landmarker.task` model next to `main.py`.
+It is downloaded automatically on first run. To fetch it manually:
+```bash
+curl -L -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+```
+
+### 4. Run
+```bash
+python main.py
+```
+Press **Esc** in the preview window to quit.
+
+---
+
+## ⚙️ Configuration
+
+All tunables (camera index, resolution, smoothing, gesture timings, scroll speed, preview size)
+live in [`config.py`](config.py).
+
+## 📁 Project Structure
+
+| File | Purpose |
+|------|---------|
+| `main.py` | Capture thread, hand tracking and the gesture → action loop |
+| `gestures.py` | Finger-state detection and gesture classification |
+| `controller.py` | All mouse / keyboard side effects (PyAutoGUI) |
+| `filters.py`, `one_euro_filter.py` | Cursor smoothing |
+| `utils.py` | FPS counter, distance, logging |
+| `config.py` | Settings |
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).

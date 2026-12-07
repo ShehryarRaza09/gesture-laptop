@@ -1,4 +1,5 @@
-﻿"""Small helpers: FPS counter, distance, logging."""
+"""Small helpers: FPS counter, distance, logging."""
+import os
 import time
 import numpy as np
 
@@ -30,6 +31,7 @@ def clamp(v, lo, hi):
 def log(msg, path="logs/session.log"):
     line = f"[{time.strftime('%H:%M:%S')}] {msg}\n"
     try:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "a", encoding="utf-8") as f:
             f.write(line)
     except Exception:
